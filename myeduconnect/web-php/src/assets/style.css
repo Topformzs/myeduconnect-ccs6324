@@ -1,0 +1,67 @@
+:root {
+  --navy: #14304D;
+  --teal: #2EC4B6;
+  --bg: #F6F8FA;
+  --text: #1F2933;
+  --muted: #6B7785;
+  --danger: #D64545;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--navy);
+  padding: 16px 32px;
+}
+.navbar .logo { color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; letter-spacing: -0.02em; }
+.nav-links a { color: #E5EAF0; margin-left: 20px; text-decoration: none; font-size: 0.95rem; }
+.nav-links a:hover { color: var(--teal); }
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+.hero { text-align: center; padding: 60px 20px; }
+.hero h1 { font-size: 2.2rem; color: var(--navy); margin-bottom: 8px; }
+.hero p { color: var(--muted); margin-bottom: 24px; }
+.btn, button {
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 0.95rem;
+}
+.btn:hover, button:hover { opacity: 0.9; }
+.auth-card {
+  max-width: 400px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 32px;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.auth-card label { display: block; margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+.auth-card input, .auth-card textarea {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 4px;
+  border: 1px solid #D7DEE5;
+  border-radius: 6px;
+  font-family: inherit;
+}
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 20px; margin-top: 20px; }
+.course-card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.course-card .price { color: var(--teal); font-weight: 600; }
+.review { background: #fff; padding: 10px 14px; border-radius: 6px; margin-bottom: 8px; }
+.alert { color: var(--danger); }
+table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+table th, table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #E1E6EB; }
+footer { text-align: center; color: var(--muted); padding: 24px; font-size: 0.85rem; }
+form input[type="file"] { margin-bottom: 16px; }

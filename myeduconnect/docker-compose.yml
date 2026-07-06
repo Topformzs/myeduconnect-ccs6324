@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  web:
+    build: ./web-php
+    container_name: myeduconnect-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    networks:
+      - frontend
+      - backend
+
+  api:
+    build: ./api-node
+    container_name: myeduconnect-api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    networks:
+      - frontend
+      - backend
+
+  db:
+    image: mysql:8.0
+    container_name: myeduconnect-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: myeduconnect
+    # Intentional misconfiguration: DB port exposed to host / frontend network
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./db-init:/docker-entrypoint-initdb.d
+    networks:
+      - frontend
+      - backend
+
+  adminserver:
+    build: ./admin-server
+    container_name: myeduconnect-adminserver
+    ports:
+      - "2222:22"
+    networks:
+      - backend
+
+networks:
+  frontend:
+  backend:
