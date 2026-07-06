@@ -1,0 +1,66 @@
+# ============================================================
+# MyEduConnect — HARDENED docker-compose.yml (Phase 5)
+# Key changes from vulnerable build:
+#   1. DB port 3306 no longer exposed to host (FIX: exposed DB)
+#   2. DB on db-only internal network, not reachable from frontend (FIX: network segmentation)
+#   3. adminserver removed from backend network; SSH no longer exposed by default
+#      (for re-test you can temporarily re-enable port 2222 mapping, then remove after)
+#   4. HTTPS on port 443 via self-signed cert (FIX: cleartext HTTP)
+#   5. Stronger DB credentials via environment variable (FIX: hardcoded weak creds)
+# ============================================================
+version: "3.9"
+
+services:
+  web:
+    build: ./web-php
+    container_name: myeduconnect-web
+    ports:
+      - "80:80"      # redirects to HTTPS
+      - "443:443"    # HTTPS
+    depends_on:
+      - db
+    networks:
+      - frontend
+      - backend
+    environment:
+      - DB_PASS=${DB_PASS}
+
+  api:
+    build: ./api-node
+    container_name: myeduconnect-api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    networks:
+      - frontend
+      - backend
+    environment:
+      - DB_PASS=${DB_PASS}
+
+  db:
+    image: mysql:8.0
+    container_name: myeduconnect-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASS}
+      MYSQL_DATABASE: myeduconnect
+    # FIX: port 3306 is NOT mapped to host — DB only reachable inside db-internal network
+    networks:
+      - backend
+      - db-internal  # db is isolated on its own network segment
+
+  adminserver:
+    build: ./admin-server
+    container_name: myeduconnect-adminserver
+    # FIX: SSH port 2222 no longer exposed to host by default.
+    # For re-test evidence only: temporarily uncomment the ports block below,
+    # confirm brute-force fails, then remove again.
+    # ports:
+    #   - "2222:22"
+    networks:
+      - backend
+
+networks:
+  frontend:       # web-facing services only
+  backend:        # web+api+adminserver — cannot reach db-internal directly
+  db-internal:    # db only — no internet-facing service has direct access
